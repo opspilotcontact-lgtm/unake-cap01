@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNAKÉ · Capítulo 1</title>
+<meta name="description" content="Capítulo 1 de UNAKÉ, serie de animación para adultos.">
+<meta property="og:type" content="video.episode">
+<meta property="og:title" content="UNAKÉ · Capítulo 1">
+<meta property="og:description" content="Serie de animación para adultos. 11 minutos.">
+<meta property="og:image" content="https://opspilotcontact-lgtm.github.io/unake-cap01/portada.jpg">
+<meta property="og:url" content="https://opspilotcontact-lgtm.github.io/unake-cap01/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#120d2b;color:#efeaff;font:17px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px 16px}
+h1{margin:0;line-height:0}
+h1 img{width:min(300px,60vw);height:auto}
+video{display:block;width:min(1280px,100%,calc((100vh - 230px)*16/9));min-width:min(100%,480px);aspect-ratio:16/9;background:#000;border-radius:10px}
+p{margin:0;text-align:center}
+a{color:#ffd84d}
+a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+</style>
+</head>
+<body>
+<h1><img src="titulo.png" alt="UNAKÉ" width="900" height="380"></h1>
+<video id="v" controls playsinline preload="metadata" poster="portada.jpg"></video>
+<p id="m">Capítulo 1 · 11 min · Para adultos · <a href="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap01/unake_cap01_1080p.mp4">Descargar en 1080p (423 MB)</a></p>
+<script src="hls.min.js"></script>
+<script>
+const v=document.getElementById('v'),s='v/cap01.m3u8';
+if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:40});h.loadSource(s);h.attachMedia(v);
+h.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal)return;if(d.type==='networkError')setTimeout(()=>h.startLoad(),2000);else if(d.type==='mediaError')h.recoverMediaError()})}
+else v.src=s;
+</script>
+</body>
+</html>
