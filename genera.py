@@ -2,7 +2,7 @@
 from pathlib import Path
 D = 'https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/'
 CAPS = [
- dict(n=1, t='¿Una qué?', min=11, seg=664, hls='v/cap01.m3u8', mp4='cap01/unake_cap01_1080p.mp4', mb='423 MB',
+ dict(n=1, t='¿Una qué?', min=11, seg=664, hls='v1/cap01.m3u8', mp4='cap01/unake_cap01_1080p.mp4', mb='423 MB',
   corta='Vuper lleva 412 noches intentando entrar en Unaké. Tiene media contraseña escrita en la mano y cada mañana se le olvida para qué era.',
   larga='Cada noche, Vuper reparte, fuma y acaba delante de la misma puerta. Cada noche, alguien del bar tiene un plan infalible para colarle. Y cada mañana se despierta sin acordarse de nada, con algo escrito en la mano que parece la lista de la compra.',
   salen='vuper perico palicaso cotine blancaso'),
