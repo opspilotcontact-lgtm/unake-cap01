@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNAKÉ · Capítulo 1</title>
-<meta name="description" content="Capítulo 1 de UNAKÉ, serie de animación para adultos.">
-<meta property="og:type" content="video.episode">
-<meta property="og:title" content="UNAKÉ · Capítulo 1">
-<meta property="og:description" content="Serie de animación para adultos. 11 minutos.">
+<title>UNAKÉ · Capítulos 1, 2 y 3</title>
+<meta name="description" content="Los tres primeros capítulos de UNAKÉ, serie de animación para adultos.">
+<meta property="og:type" content="video.tv_show">
+<meta property="og:title" content="UNAKÉ · Capítulos 1, 2 y 3">
+<meta property="og:description" content="Serie de animación para adultos. Tres capítulos de 11 minutos.">
 <meta property="og:image" content="https://opspilotcontact-lgtm.github.io/unake-cap01/portada.jpg">
 <meta property="og:url" content="https://opspilotcontact-lgtm.github.io/unake-cap01/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,22 +16,47 @@
 body{margin:0;min-height:100vh;background:#120d2b;color:#efeaff;font:17px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px 16px}
 h1{margin:0;line-height:0}
 h1 img{width:min(300px,60vw);height:auto}
-video{display:block;width:min(1280px,100%,calc((100vh - 230px)*16/9));min-width:min(100%,480px);aspect-ratio:16/9;background:#000;border-radius:10px}
+video{display:block;width:min(1280px,100%,calc((100vh - 430px)*16/9));min-width:min(100%,480px);aspect-ratio:16/9;background:#000;border-radius:10px}
 p{margin:0;text-align:center}
 a{color:#ffd84d}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(720px,100%)}
+nav a{color:inherit;text-decoration:none;text-align:center;font-size:15px;line-height:1.3;border-radius:10px;padding:4px 4px 8px;border:2px solid transparent}
+nav a:hover{background:#221a4a}
+nav a[aria-current]{border-color:#ffd84d;background:#221a4a}
+nav img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;margin-bottom:6px}
 a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
 </style>
 </head>
 <body>
 <h1><img src="titulo.png" alt="UNAKÉ" width="900" height="380"></h1>
 <video id="v" controls playsinline preload="metadata" poster="portada.jpg"></video>
-<p id="m">Capítulo 1 · 11 min · Para adultos · <a href="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap01/unake_cap01_1080p.mp4">Descargar en 1080p (423 MB)</a></p>
+<p id="m"></p>
+<nav aria-label="Capítulos">
+<a href="#1"><img src="mini1.jpg" alt="" width="480" height="270">1 · ¿Una qué?</a>
+<a href="#2"><img src="mini2.jpg" alt="" width="480" height="270">2 · Tres puntos</a>
+<a href="#3"><img src="mini3.jpg" alt="" width="480" height="270">3 · Descanse en pez</a>
+</nav>
 <script src="hls.min.js"></script>
 <script>
-const v=document.getElementById('v'),s='v/cap01.m3u8';
-if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:40});h.loadSource(s);h.attachMedia(v);
-h.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal)return;if(d.type==='networkError')setTimeout(()=>h.startLoad(),2000);else if(d.type==='mediaError')h.recoverMediaError()})}
-else v.src=s;
+const D='https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/';
+const C={1:['¿Una qué?','v/cap01.m3u8','portada.jpg','cap01/unake_cap01_1080p.mp4','423 MB'],
+2:['Tres puntos','v2/cap02.m3u8','portada2.jpg','cap02/unake_cap02_v1_1080p.mp4','624 MB'],
+3:['Descanse en pez','v3/cap03.m3u8','portada3.jpg','cap03/unake_cap03_v1_1080p.mp4','486 MB']};
+const v=document.getElementById('v'),m=document.getElementById('m'),L=document.querySelectorAll('nav a');
+let h=null;
+function pon(){
+  const n=C[location.hash.slice(1)]?location.hash.slice(1):'1',[t,s,p,d,mb]=C[n];
+  if(h){h.destroy();h=null}
+  v.pause();v.poster=p;
+  m.innerHTML='Capítulo '+n+' · '+t+' · 11 min · Para adultos · <a href="'+D+d+'">Descargar en 1080p ('+mb+')</a>';
+  L.forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  if(window.Hls&&Hls.isSupported()){const k=h=new Hls({maxBufferLength:40});k.loadSource(s);k.attachMedia(v);
+    k.on(Hls.Events.ERROR,(e,x)=>{if(!x.fatal||k!==h)return;if(x.type==='networkError')setTimeout(()=>{if(k===h)k.startLoad()},2000);else if(x.type==='mediaError')k.recoverMediaError()})}
+  else v.src=s;
+}
+L.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.hash!==location.hash)history.replaceState(null,'',a.hash);pon();v.scrollIntoView({block:'center'});v.play().catch(()=>{})}));
+addEventListener('hashchange',pon);
+pon();
 </script>
 </body>
 </html>
