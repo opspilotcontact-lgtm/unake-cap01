@@ -18,6 +18,10 @@ CAPS = [
   corta='La feria paga mil monchis por una tarta de mil pisos, entera. La única repostera que conocen es Cotine, que nunca ha servido nada sin probarlo.',
   larga='Cotine hace la tarta sola, de noche y sin chuparse ni un dedo. La suben a la furgo, conducen toda la noche y llegan a la feria donde empezó su historia. Todo va bien hasta que falta la guinda. Ella dice que no ha sido. A ver quién se lo cree.',
   salen='cotine vuper blancaso palicaso lasslow perico puky'),
+ dict(n=5, t='No soy Puky', min=13, seg=831, hls='v5/cap05.m3u8', mp4='cap05/unake_cap05_v1_1080p.mp4', mb='286 MB',
+  corta='Por fin hay concierto y por fin hay que callarse. Una clienta pone una sola condición: que no entre Puky. Y a Blancaso le toca decírselo.',
+  larga='La Pompa va a cantar y en Unaké no se puede oír ni una patata. Para que no se cuele Puky hay cartel, contraseña y hasta camisetas. El problema es que esa noche se empieza a caer todo: la puerta, el sofá, el grifo. Y nadie se había preguntado quién lo sujetaba.',
+  salen='blancaso puky pompa palicaso lasslow perico cotine vuper'),
 ]
 GENTE = dict(
  vuper=('Vuper', 'Rider de monchis. Reparte de noche y nadie se fija en él. Quiere que le vean.'),
@@ -48,8 +52,8 @@ H = f'''<!doctype html>
 <meta name="theme-color" content="#120d2b">
 <meta property="og:type" content="video.tv_show">
 <meta property="og:title" content="UNAKÉ · La serie">
-<meta property="og:description" content="Serie de animación para adultos. Ya están los capítulos 1, 2, 3 y 4.">
-<meta property="og:image" content="{URL}portada4.jpg">
+<meta property="og:description" content="Serie de animación para adultos. Ya están los capítulos 1, 2, 3, 4 y 5.">
+<meta property="og:image" content="{URL}portada5.jpg">
 <meta property="og:url" content="{URL}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/c-vuper.webp">
