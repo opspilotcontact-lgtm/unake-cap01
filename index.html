@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNAKÉ · Capítulos 1, 2 y 3</title>
-<meta name="description" content="Los tres primeros capítulos de UNAKÉ, serie de animación para adultos.">
+<title>UNAKÉ · Capítulos 1, 2, 3 y 4</title>
+<meta name="description" content="Los cuatro primeros capítulos de UNAKÉ, serie de animación para adultos.">
 <meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="UNAKÉ · Capítulos 1, 2 y 3">
-<meta property="og:description" content="Serie de animación para adultos. Tres capítulos de 11 minutos.">
+<meta property="og:title" content="UNAKÉ · Capítulos 1, 2, 3 y 4">
+<meta property="og:description" content="Serie de animación para adultos. Cuatro capítulos de 11 minutos.">
 <meta property="og:image" content="https://opspilotcontact-lgtm.github.io/unake-cap01/portada.jpg">
 <meta property="og:url" content="https://opspilotcontact-lgtm.github.io/unake-cap01/">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,8 @@ h1 img{width:min(300px,60vw);height:auto}
 video{display:block;width:min(1280px,100%,calc((100vh - 430px)*16/9));min-width:min(100%,480px);aspect-ratio:16/9;background:#000;border-radius:10px}
 p{margin:0;text-align:center}
 a{color:#ffd84d}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(720px,100%)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(960px,100%)}
+@media(max-width:640px){nav{grid-template-columns:repeat(2,1fr)}}
 nav a{color:inherit;text-decoration:none;text-align:center;font-size:15px;line-height:1.3;border-radius:10px;padding:4px 4px 8px;border:2px solid transparent}
 nav a:hover{background:#221a4a}
 nav a[aria-current]{border-color:#ffd84d;background:#221a4a}
@@ -35,13 +36,15 @@ a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
 <a href="#1"><img src="mini1.jpg" alt="" width="480" height="270">1 · ¿Una qué?</a>
 <a href="#2"><img src="mini2.jpg" alt="" width="480" height="270">2 · Tres puntos</a>
 <a href="#3"><img src="mini3.jpg" alt="" width="480" height="270">3 · Descanse en pez</a>
+<a href="#4"><img src="mini4.jpg" alt="" width="480" height="270">4 · Diez algodones</a>
 </nav>
 <script src="hls.min.js"></script>
 <script>
 const D='https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/';
 const C={1:['¿Una qué?','v/cap01.m3u8','portada.jpg','cap01/unake_cap01_1080p.mp4','423 MB'],
 2:['Tres puntos','v2/cap02.m3u8','portada2.jpg','cap02/unake_cap02_v1_1080p.mp4','624 MB'],
-3:['Descanse en pez','v3/cap03.m3u8','portada3.jpg','cap03/unake_cap03_v1_1080p.mp4','486 MB']};
+3:['Descanse en pez','v3/cap03.m3u8','portada3.jpg','cap03/unake_cap03_v1_1080p.mp4','486 MB'],
+4:['Diez algodones','v4/cap04.m3u8','portada4.jpg','cap04/unake_cap04_v1_1080p.mp4','501 MB']};
 const v=document.getElementById('v'),m=document.getElementById('m'),L=document.querySelectorAll('nav a');
 let h=null;
 function pon(){
