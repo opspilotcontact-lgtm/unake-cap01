@@ -2,64 +2,78 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNAKÉ · Capítulos 1, 2, 3 y 4</title>
-<meta name="description" content="Los cuatro primeros capítulos de UNAKÉ, serie de animación para adultos.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UNAKÉ · La serie</title>
+<meta name="description" content="Una nube, un algodón de azúcar y un bar que no se sabe si está abierto. UNAKÉ, serie de animación para adultos: 4 capítulos.">
+<meta name="theme-color" content="#120d2b">
 <meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="UNAKÉ · Capítulos 1, 2, 3 y 4">
-<meta property="og:description" content="Serie de animación para adultos. Cuatro capítulos de 11 minutos.">
-<meta property="og:image" content="https://opspilotcontact-lgtm.github.io/unake-cap01/portada.jpg">
+<meta property="og:title" content="UNAKÉ · La serie">
+<meta property="og:description" content="Serie de animación para adultos. Ya están los capítulos 1, 2, 3 y 4.">
+<meta property="og:image" content="https://opspilotcontact-lgtm.github.io/unake-cap01/portada4.jpg">
 <meta property="og:url" content="https://opspilotcontact-lgtm.github.io/unake-cap01/">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#120d2b;color:#efeaff;font:17px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px 16px}
-h1{margin:0;line-height:0}
-h1 img{width:min(300px,60vw);height:auto}
-video{display:block;width:min(1280px,100%,calc((100vh - 430px)*16/9));min-width:min(100%,480px);aspect-ratio:16/9;background:#000;border-radius:10px}
-p{margin:0;text-align:center}
-a{color:#ffd84d}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(960px,100%)}
-@media(max-width:640px){nav{grid-template-columns:repeat(2,1fr)}}
-nav a{color:inherit;text-decoration:none;text-align:center;font-size:15px;line-height:1.3;border-radius:10px;padding:4px 4px 8px;border:2px solid transparent}
-nav a:hover{background:#221a4a}
-nav a[aria-current]{border-color:#ffd84d;background:#221a4a}
-nav img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;margin-bottom:6px}
-a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
-</style>
+<link rel="icon" href="img/c-vuper.webp">
+<link rel="preload" href="img/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<h1><img src="titulo.png" alt="UNAKÉ" width="900" height="380"></h1>
-<video id="v" controls playsinline preload="metadata" poster="portada.jpg"></video>
-<p id="m"></p>
-<nav aria-label="Capítulos">
-<a href="#1"><img src="mini1.jpg" alt="" width="480" height="270">1 · ¿Una qué?</a>
-<a href="#2"><img src="mini2.jpg" alt="" width="480" height="270">2 · Tres puntos</a>
-<a href="#3"><img src="mini3.jpg" alt="" width="480" height="270">3 · Descanse en pez</a>
-<a href="#4"><img src="mini4.jpg" alt="" width="480" height="270">4 · Diez algodones</a>
-</nav>
-<script src="hls.min.js"></script>
-<script>
-const D='https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/';
-const C={1:['¿Una qué?','v/cap01.m3u8','portada.jpg','cap01/unake_cap01_1080p.mp4','423 MB'],
-2:['Tres puntos','v2/cap02.m3u8','portada2.jpg','cap02/unake_cap02_v1_1080p.mp4','624 MB'],
-3:['Descanse en pez','v3/cap03.m3u8','portada3.jpg','cap03/unake_cap03_v1_1080p.mp4','486 MB'],
-4:['Diez algodones','v4/cap04.m3u8','portada4.jpg','cap04/unake_cap04_v1_1080p.mp4','501 MB']};
-const v=document.getElementById('v'),m=document.getElementById('m'),L=document.querySelectorAll('nav a');
-let h=null;
-function pon(){
-  const n=C[location.hash.slice(1)]?location.hash.slice(1):'1',[t,s,p,d,mb]=C[n];
-  if(h){h.destroy();h=null}
-  v.pause();v.poster=p;
-  m.innerHTML='Capítulo '+n+' · '+t+' · 11 min · Para adultos · <a href="'+D+d+'">Descargar en 1080p ('+mb+')</a>';
-  L.forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
-  if(window.Hls&&Hls.isSupported()){const k=h=new Hls({maxBufferLength:40});k.loadSource(s);k.attachMedia(v);
-    k.on(Hls.Events.ERROR,(e,x)=>{if(!x.fatal||k!==h)return;if(x.type==='networkError')setTimeout(()=>{if(k===h)k.startLoad()},2000);else if(x.type==='mediaError')k.recoverMediaError()})}
-  else v.src=s;
-}
-L.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.hash!==location.hash)history.replaceState(null,'',a.hash);pon();v.scrollIntoView({block:'center'});v.play().catch(()=>{})}));
-addEventListener('hashchange',pon);
-pon();
-</script>
+<header class="top"><a class="logo" href="#inicio" aria-label="UNAKÉ, inicio"><img src="img/titulo.webp" alt="" width="900" height="380"></a>
+<nav aria-label="Secciones"><a href="#capitulos">Capítulos</a><a href="#gente">Personajes</a></nav></header>
+<main>
+<section class="hero" id="inicio" aria-label="Capítulo destacado">
+<div class="fondo" id="fondo"><img src="img/p4.webp" alt="" width="1920" height="1080" fetchpriority="high"></div>
+<div class="sobre"><h1><img src="img/titulo.webp" alt="UNAKÉ" width="900" height="380"></h1>
+<div id="dest" aria-live="polite"><h2>Diez algodones</h2><p class="meta"><span id="hmeta">Capítulo 4 · 11 min</span><span class="edad">18+</span></p><p class="sin" id="hsin">La feria paga mil monchis por una tarta de mil pisos, entera. La única repostera que conocen es Cotine, que nunca ha servido nada sin probarlo.</p></div>
+<p class="acc"><a class="btn" id="hver" href="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap04/unake_cap04_v1_1080p.mp4" data-ver="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg><span>Ver capítulo 4</span></a><button class="btn dos" id="hficha" data-ficha="4">Ver la ficha</button></p></div>
+<div class="elige" role="group" aria-label="Elegir capítulo destacado"><button data-dest="1" aria-label="Capítulo 1, ¿Una qué?"><img src="img/m1.webp" alt="" width="640" height="360"><span>1</span></button><button data-dest="2" aria-label="Capítulo 2, Tres puntos"><img src="img/m2.webp" alt="" width="640" height="360"><span>2</span></button><button data-dest="3" aria-label="Capítulo 3, Descanse en pez"><img src="img/m3.webp" alt="" width="640" height="360"><span>3</span></button><button data-dest="4" aria-label="Capítulo 4, Diez algodones" aria-pressed=true><img src="img/m4.webp" alt="" width="640" height="360"><span>4</span></button></div>
+<div class="humo" aria-hidden="true"><i></i><i></i></div>
+</section>
+<section class="caps" id="capitulos"><h2>Capítulos</h2><ol>
+<li class="cap" id="cap1" data-n="1" data-t="¿Una qué?" data-hls="v/cap01.m3u8" data-mp4="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap01/unake_cap01_1080p.mp4" data-mb="423 MB" data-seg="664" data-salen="vuper perico palicaso cotine blancaso">
+<a class="mini" href="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap01/unake_cap01_1080p.mp4" data-ver="1" aria-label="Ver el capítulo 1, ¿Una qué?"><img src="img/m1.webp" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg></span><i class="barra"><b></b></i></a>
+<div class="txt"><h3><span class="num">1</span>¿Una qué?</h3><p class="dur"><span data-dur>11 min</span></p><p class="sin">Vuper lleva 412 noches intentando entrar en Unaké. Tiene media contraseña escrita en la mano y cada mañana se le olvida para qué era.</p><p class="larga">Cada noche, Vuper reparte, fuma y acaba delante de la misma puerta. Cada noche, alguien del bar tiene un plan infalible para colarle. Y cada mañana se despierta sin acordarse de nada, con algo escrito en la mano que parece la lista de la compra.</p>
+<button class="mas" data-ficha="1">Ver la ficha</button></div></li>
+<li class="cap" id="cap2" data-n="2" data-t="Tres puntos" data-hls="v2/cap02.m3u8" data-mp4="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap02/unake_cap02_v1_1080p.mp4" data-mb="624 MB" data-seg="661" data-salen="palicaso perico blancaso cotine vuper">
+<a class="mini" href="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap02/unake_cap02_v1_1080p.mp4" data-ver="2" aria-label="Ver el capítulo 2, Tres puntos"><img src="img/m2.webp" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg></span><i class="barra"><b></b></i></a>
+<div class="txt"><h3><span class="num">2</span>Tres puntos</h3><p class="dur"><span data-dur>11 min</span></p><p class="sin">Hay contraseña nueva y es la única que Palicaso no puede decir: callarse. Se queda en la calle, de noche y con el dinero de todos.</p><p class="larga">Perico cambia la contraseña y Palicaso, que no se ha callado en su vida, se queda fuera con la hucha del bar en brazos. Enfrente hay una tragaperras que sí le hace caso. Por la mañana falta el dinero y todos miran a Cotine.</p>
+<button class="mas" data-ficha="2">Ver la ficha</button></div></li>
+<li class="cap" id="cap3" data-n="3" data-t="Descanse en pez" data-hls="v3/cap03.m3u8" data-mp4="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap03/unake_cap03_v1_1080p.mp4" data-mb="486 MB" data-seg="653" data-salen="lasslow blancaso vuper pompa puky">
+<a class="mini" href="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap03/unake_cap03_v1_1080p.mp4" data-ver="3" aria-label="Ver el capítulo 3, Descanse en pez"><img src="img/m3.webp" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg></span><i class="barra"><b></b></i></a>
+<div class="txt"><h3><span class="num">3</span>Descanse en pez</h3><p class="dur"><span data-dur>10 min</span></p><p class="sin">Viene a cenar un señor importante y Lasslow se hace pasar por uno para salvar el bar. Le sale demasiado bien. Entonces se muere el pez.</p><p class="larga">Mantel, vela, sopa y Lasslow aguantándose la risa delante del casero. Tiene la pajarita, tiene los modales y casi tiene el bar salvado. Pero para parecer un señor hay que renegar de un amigo, y a mitad de cena el pez deja de moverse.</p>
+<button class="mas" data-ficha="3">Ver la ficha</button></div></li>
+<li class="cap" id="cap4" data-n="4" data-t="Diez algodones" data-hls="v4/cap04.m3u8" data-mp4="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap04/unake_cap04_v1_1080p.mp4" data-mb="501 MB" data-seg="717" data-salen="cotine vuper blancaso palicaso lasslow perico puky">
+<a class="mini" href="https://github.com/opspilotcontact-lgtm/unake-cap01/releases/download/cap04/unake_cap04_v1_1080p.mp4" data-ver="4" aria-label="Ver el capítulo 4, Diez algodones"><img src="img/m4.webp" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg></span><i class="barra"><b></b></i></a>
+<div class="txt"><h3><span class="num">4</span>Diez algodones</h3><p class="dur"><span data-dur>11 min</span></p><p class="sin">La feria paga mil monchis por una tarta de mil pisos, entera. La única repostera que conocen es Cotine, que nunca ha servido nada sin probarlo.</p><p class="larga">Cotine hace la tarta sola, de noche y sin chuparse ni un dedo. La suben a la furgo, conducen toda la noche y llegan a la feria donde empezó su historia. Todo va bien hasta que falta la guinda. Ella dice que no ha sido. A ver quién se lo cree.</p>
+<button class="mas" data-ficha="4">Ver la ficha</button></div></li>
+</ol></section>
+<section class="gente" id="gente"><h2>Los de dentro. Y Puky.</h2><ul>
+<li><img src="img/c-vuper.webp" alt="" loading="lazy" width="420" height="420"><h3>Vuper</h3><p>Rider de monchis. Reparte de noche y nadie se fija en él. Quiere que le vean.</p></li>
+<li><img src="img/c-cotine.webp" alt="" loading="lazy" width="420" height="420"><h3>Cotine</h3><p>La repostera. Su sueño es servir, por una vez, un postre entero.</p></li>
+<li><img src="img/c-palicaso.webp" alt="" loading="lazy" width="420" height="420"><h3>Palicaso</h3><p>Dueño de Unaké con su hermano. Habla. Sigue hablando.</p></li>
+<li><img src="img/c-blancaso.webp" alt="" loading="lazy" width="420" height="420"><h3>Blancaso</h3><p>El otro dueño. Lleva las cuentas y el disgusto.</p></li>
+<li><img src="img/c-lasslow.webp" alt="" loading="lazy" width="420" height="420"><h3>Lasslow</h3><p>Quiere que le tomen por un señor. Le delata la risa.</p></li>
+<li><img src="img/c-perico.webp" alt="" loading="lazy" width="420" height="420"><h3>Perico</h3><p>El portero. Se entera de todo y nadie le cree, porque es un pájaro.</p></li>
+<li><img src="img/c-puky.webp" alt="" loading="lazy" width="420" height="420"><h3>Puky</h3><p>Nunca le invitan. Entra por debajo de la puerta.</p></li>
+<li><img src="img/c-pompa.webp" alt="" loading="lazy" width="420" height="420"><h3>La Pompa</h3><p>Pincha desde el techo. Contesta, pero cinco preguntas tarde.</p></li>
+</ul></section>
+</main>
+<footer><p>UNAKÉ es una serie de animación para adultos.</p><p>La puerta está abierta. Se empuja.</p></footer>
+
+<dialog id="ficha" aria-labelledby="ft"><button class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<div class="farte"><img id="fimg" alt="" width="1920" height="1080"><div><h2 id="ft"></h2><p class="acc"><button class="btn" id="fver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg><span></span></button><a class="btn dos" id="fbaja"></a></p></div></div>
+<div class="fcu"><div><p class="meta"><span id="fmeta"></span><span class="edad">18+</span></p><p id="flarga"></p></div><div><h3>Salen</h3><ul id="fsalen"></ul></div></div>
+<div class="fotos" id="ffotos"></div></dialog>
+
+<div class="rep" id="rep" hidden role="dialog" aria-modal="true" aria-label="Reproductor">
+<video id="v" playsinline preload="metadata"></video>
+<div class="gira" aria-hidden="true"></div>
+<div class="arriba"><button data-r="salir" aria-label="Volver a los capítulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p id="rt"></p></div>
+<div class="sig" id="sig" hidden><img alt="" width="640" height="360"><div><p>Siguiente capítulo</p><h3></h3><p class="acc"><button class="btn" id="sver">Ver ahora</button><button class="btn dos" id="sno">Cancelar</button></p></div></div>
+<div class="abajo"><div class="linea"><div class="vista" id="vista" hidden><i></i><span></span></div><input id="pos" type="range" min="0" max="1000" value="0" step="1" aria-label="Posición"></div>
+<div class="mandos"><button data-r="play" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg></button><button data-r="menos" aria-label="Atrás 10 segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a8 8 0 1 1-7.6 5.5M12 5L8.5 2M12 5L8.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="16.3" font-size="7.5" font-weight="800" text-anchor="middle" fill="currentColor">10</text></svg></button><button data-r="mas" aria-label="Adelante 10 segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a8 8 0 1 0 7.6 5.5M12 5l3.5-3M12 5l3.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="16.3" font-size="7.5" font-weight="800" text-anchor="middle" fill="currentColor">10</text></svg></button>
+<button data-r="mudo" aria-label="Quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="ondas" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="tacha" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input id="vol" type="range" min="0" max="1" step=".05" value="1" aria-label="Volumen"><span id="tiempo">0:00</span><span class="hueco"></span>
+<button data-r="sub" aria-label="Subtítulos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 12h4M13 12h4.5M6.5 15.5h7M16 15.5h1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button data-r="otro" aria-label="Siguiente capítulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M18.5 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button data-r="full" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+</div>
+<script src="hls.min.js" defer></script><script src="app.js" defer></script>
 </body>
 </html>
