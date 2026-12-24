@@ -14,7 +14,7 @@ CAPS = [
   corta='Viene a cenar un señor importante y Lasslow se hace pasar por uno para salvar el bar. Le sale demasiado bien. Entonces se muere el pez.',
   larga='Mantel, vela, sopa y Lasslow aguantándose la risa delante del casero. Tiene la pajarita, tiene los modales y casi tiene el bar salvado. Pero para parecer un señor hay que renegar de un amigo, y a mitad de cena el pez deja de moverse.',
   salen='lasslow blancaso vuper pompa puky'),
- dict(n=4, t='Diez algodones', min=14, seg=865, hls='v4/cap04.m3u8', mp4='cap04/cap04-v2.mp4', mb='891 MB',
+ dict(n=4, t='Diez algodones', min=14, seg=887, hls='v4/cap04.m3u8', mp4='cap04/cap04-v3.mp4', mb='935 MB',
   corta='La feria paga mil monchis por una tarta de mil pisos, entera. La única repostera que conocen es Cotine, que nunca ha servido nada sin probarlo.',
   larga='Cotine hace la tarta sola, de noche y sin chuparse ni un dedo. La suben a la furgo, conducen toda la noche y llegan a la feria donde empezó su historia. Todo va bien hasta que falta la guinda. Ella dice que no ha sido. A ver quién se lo cree.',
   salen='cotine vuper blancaso palicaso lasslow perico puky'),
