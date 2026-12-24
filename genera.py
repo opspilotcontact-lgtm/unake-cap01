@@ -22,7 +22,7 @@ CAPS = [
   corta='Por fin hay concierto y por fin hay que callarse. Una clienta pone una sola condición: que no entre Puky. Y a Blancaso le toca decírselo.',
   larga='La Pompa va a cantar y en Unaké no se puede oír ni una patata. Para que no se cuele Puky hay cartel, contraseña y hasta camisetas. El problema es que esa noche se empieza a caer todo: la puerta, el sofá, el grifo. Y nadie se había preguntado quién lo sujetaba.',
   salen='blancaso puky pompa palicaso lasslow perico cotine vuper'),
- dict(n=6, t='Yo soy Monchiman', min=19, seg=1196, hls='v6/cap06.m3u8', mp4='cap06/unake_cap06_v1_1080p.mp4', mb='429 MB',
+ dict(n=6, t='Yo soy Monchiman', min=20, seg=1230, hls='v6/cap06.m3u8', mp4='cap06/cap06-v3.mp4', mb='1178 MB',
   corta='Última noche para juntar los mil. Cada uno empeña lo que le hace ser quien es, y el que siempre viene a salvarlos no puede venir.',
   larga='El hambre de Cotine, la risa de Lasslow, las historias de Palicaso. Don Eusebio lo compra todo y lo guarda en tarros. Llega la fiesta, llega el casero y Monchiman no aparece. La puerta de Unaké se cierra con alguien dentro, y la abre quien menos esperaban. Final de la primera temporada.',
   salen='vuper cotine blancaso palicaso lasslow perico puky pompa'),
