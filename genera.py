@@ -10,7 +10,7 @@ CAPS = [
   corta='Hay contraseña nueva y es la única que Palicaso no puede decir: callarse. Se queda en la calle, de noche y con el dinero de todos.',
   larga='Perico cambia la contraseña y Palicaso, que no se ha callado en su vida, se queda fuera con la hucha del bar en brazos. Enfrente hay una tragaperras que sí le hace caso. Por la mañana falta el dinero y todos miran a Cotine.',
   salen='palicaso perico blancaso cotine vuper'),
- dict(n=3, t='Descanse en pez', min=10, seg=653, hls='v3/cap03.m3u8', mp4='cap03/unake_cap03_v1_1080p.mp4', mb='486 MB',
+ dict(n=3, t='Descanse en pez', min=13, seg=813, hls='v3/cap03.m3u8', mp4='cap03/cap03-v3.mp4', mb='794 MB',
   corta='Viene a cenar un señor importante y Lasslow se hace pasar por uno para salvar el bar. Le sale demasiado bien. Entonces se muere el pez.',
   larga='Mantel, vela, sopa y Lasslow aguantándose la risa delante del casero. Tiene la pajarita, tiene los modales y casi tiene el bar salvado. Pero para parecer un señor hay que renegar de un amigo, y a mitad de cena el pez deja de moverse.',
   salen='lasslow blancaso vuper pompa puky'),
