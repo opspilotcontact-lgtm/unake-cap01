@@ -6,7 +6,7 @@ CAPS = [
   corta='Vuper lleva 412 noches intentando entrar en Unaké. Tiene media contraseña escrita en la mano y cada mañana se le olvida para qué era.',
   larga='Cada noche, Vuper reparte, fuma y acaba delante de la misma puerta. Cada noche, alguien del bar tiene un plan infalible para colarle. Y cada mañana se despierta sin acordarse de nada, con algo escrito en la mano que parece la lista de la compra.',
   salen='vuper perico palicaso cotine blancaso'),
- dict(n=2, t='Tres puntos', min=11, seg=661, hls='v2/cap02.m3u8', mp4='cap02/unake_cap02_v1_1080p.mp4', mb='624 MB',
+ dict(n=2, t='Tres puntos', min=13, seg=792, hls='v2/cap02.m3u8', mp4='cap02/cap02-v3.mp4', mb='743 MB',
   corta='Hay contraseña nueva y es la única que Palicaso no puede decir: callarse. Se queda en la calle, de noche y con el dinero de todos.',
   larga='Perico cambia la contraseña y Palicaso, que no se ha callado en su vida, se queda fuera con la hucha del bar en brazos. Enfrente hay una tragaperras que sí le hace caso. Por la mañana falta el dinero y todos miran a Cotine.',
   salen='palicaso perico blancaso cotine vuper'),
